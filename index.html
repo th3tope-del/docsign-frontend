@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DocSign</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      width: 350px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    input, button {
+      width: 100%;
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #94a3b8;
+      word-break: break-all;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>📄 DocSign</h2>
+
+  <button onclick="connect()">Connect</button>
+  <div class="small" id="wallet"></div>
+
+  <input type="file" id="file">
+  <button onclick="hashFile()">Hash</button>
+  <div class="small" id="hash"></div>
+
+  <input id="addresses" placeholder="Whitelist (0x0eC482e4c53D1fEFad01cD7C03D5A5340F466b12, 0x4e8D5495D777F38eadDf3eBB57Bf9100b78df39f)">
+
+  <button onclick="createDoc()">Create</button>
+
+  <input id="docId" placeholder="Doc ID">
+  <button onclick="signDoc()">Sign</button>
+
+  <button onclick="checkStatus()">Check Status</button>
+  <div class="small" id="status"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
